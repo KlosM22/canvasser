@@ -39,7 +39,7 @@
         </form>
     </div>
     @if ((Auth::check() && Auth::user()->hasVerifiedEmail()) )
-        <a href="#" id="csr-save-turf" class="csr-csr-control" data-campaign-id="{{$campaign->id}}" data-csrf-token="{{csrf_token()}}"><span class="material-symbols-outlined">save</span></a>
+        <a href="#" id="csr-save-turf" class="csr-csr-control" data-campaign-id="{{$campaign->id}}"><span class="material-symbols-outlined">save</span></a>
         <a href="#" id="csr-delete-turf" class="csr-csr-control"><span class="material-symbols-outlined">delete</span></a>
         <a href="#" id="csr-edit-turf" class="csr-csr-control"><span class="material-symbols-outlined">edit</span></a>
         <a href="#" id="csr-search-zipcode" class="csr-csr-control"><span class="material-symbols-outlined">search</span></a>
@@ -72,47 +72,7 @@
 <script src="https://unpkg.com/@geoman-io/leaflet-geoman-free@latest/dist/leaflet-geoman.min.js"></script>
 
 <script>
-    var map = L.map('csr-map');
-    window.map = map;
-    if (localStorage.getItem('csr-map-bounds|{{$campaign->slug}}')) {
-        let bounds = JSON.parse(localStorage.getItem('csr-map-bounds|{{$campaign->slug}}'));
-        map.fitBounds([ bounds._southWest,bounds._northEast]);
-    } else {
-        map.fitBounds({!! json_encode($bounds[$campaign->region]) !!});
-    }
-    var Stadia_AlidadeSmooth = L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}{r}.{ext}', {
-        minZoom: 0,
-        maxZoom: 20,
-        attribution: '&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        ext: 'png'
-    });
-    Stadia_AlidadeSmooth.addTo(map);
-
-    const newDraws = L.featureGroup().addTo(map);
-    window.newDraws = newDraws;
-
-    map.pm.setGlobalOptions({
-        layerGroup: newDraws,
-        pathOptions: {
-            color: '#49138F'
-        }
-    });
-
-    let existingTurfs = new L.featureGroup();
-    let turf;
-    var existingTurfStyle = { // Define your style object
-        "color": "#FF5B51"
-    };
-    @foreach ($campaign->turfs as $turf)
-        turf = L.geoJSON({!! json_encode($turf->geometry) !!}, {pmIgnore: true, style: existingTurfStyle });
-        existingTurfs.addLayer(turf);
-    @endforeach
-    existingTurfs.addTo(map);
-
-    map.on('moveend', function(e) {
-        var bounds = map.getBounds();
-        localStorage.setItem('csr-map-bounds|{{$campaign->slug}}', JSON.stringify(bounds));
-    });
+    window.campaignData = @json($campaign);
+    window.boundsData = @json($bounds);
 </script>
 @vite(["resources/js/campaigns/map.js"])
-
