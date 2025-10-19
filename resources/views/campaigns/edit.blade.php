@@ -33,9 +33,9 @@
                 </div>
                 <div class="csr-input-group">
                     <x-input-label for="admins" :value="__('Admins')" />
-                    <x-select-input id="admins" name="admins[]" :options="App\Models\User::all()->toArray()" :selected="old('admins', $campaign->admins)" :multiple="true" class="mt-1 block w-full" required />
+                    <x-select-input id="admins" name="admins[]" :options="App\Models\User::all()->pluck('name', 'id')->toArray()" :selected="old('admins', $campaign->admins)" :multiple="true" class="mt-1 block w-full" required />
                     <x-input-helper>{{__("Bitte wähle mindestens eine*n Benutzer*in aus")}}</x-input-helper>
-                    <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                    <x-input-error :messages="$errors->get('admins')" class="mt-2" />
                 </div>
                 <div class="flex items-center gap-4">
                     <x-primary-button>{{ __('Speichern') }}</x-primary-button>

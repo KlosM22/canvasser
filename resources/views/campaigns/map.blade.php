@@ -49,7 +49,7 @@
                     <span class="material-symbols-outlined ml-auto text-white cursor-pointer" id="csr-search-zipcode-close">close</span>
                 </div>
                 <form action="#" class="flex gap-4" id="csr-search-zipcode-form">
-                    <input type="search" name="zipcode" id="csr-search-zipcode-input" class="rounded-full border-none w-full" placeholder="{{_("PLZ suchen")}}" required>
+                    <input type="search" name="zipcode" id="csr-search-zipcode-input" class="rounded-full border-none w-full" placeholder="{{__("PLZ suchen")}}" required>
                     <button type="submit" class="csr-search-button p-2 bg-accent rounded-full flex"><span class="material-symbols-outlined text-white">search</span></button>
                 </form>
             </div>

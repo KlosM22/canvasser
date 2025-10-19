@@ -21,7 +21,7 @@ return new class extends Migration
             $table->enum("region",
                 ["CH", "ZH", "BE", "LU", "UR", "SZ", "OW", "NW", "GL", "ZG", "FR", "SO", "BS", "BL", "SH", "AR", "AI", "SG", "GR", "AG", "TG", "TI", "VD", "VS", "NE", "GE", "JU"]
             )->default("CH");
-            $table->json("admins")->default("[1]");
+            $table->json("admins")->default(json_encode([1]));
         });
     }
 
